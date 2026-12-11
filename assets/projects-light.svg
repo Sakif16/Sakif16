@@ -16,5 +16,5 @@
 .flame-core{transform-box:fill-box;transform-origin:50% 100%;animation:ember 1.5s ease-in-out infinite}
 @keyframes ember{0%,100%{opacity:.75;transform:scale(.9)}45%{opacity:1;transform:scale(1.08)}}
 </style>
-<text x="10" y="26" font-size="12" fill="#C1121F" font-weight="600" text-anchor="start" letter-spacing="3" class="fade">03 — projects</text><line x1="143.60000000000002" y1="21" x2="870" y2="21" stroke="#d0d7de" stroke-width="1"/>
+<text x="10" y="26" font-size="12" fill="#C1121F" font-weight="600" text-anchor="start" letter-spacing="3" class="fade">03 — projects</text><line x1="156.6" y1="21" x2="870" y2="21" stroke="#d0d7de" stroke-width="1"/>
 </svg>
