@@ -3,10 +3,11 @@
      every panel is a hand-built svg in /assets (light + dark) with
      a transparent ground, so each panel sits flush on github's own
      background in either theme and nothing renders broken.
-     telemetry-*, activity-*, projects-* and proj-*-* (counts,
-     contribution graph, language bars, star counts) are
-     regenerated from live github data daily by
-     .github/workflows/telemetry.yml — never edit those by hand.
+     telemetry-*, activity-*, projects-*, proj-*-* and footer-*
+     (counts, contribution graph, star counts, year, sync date) are
+     regenerated from live github data every night at 00:01 bst by
+     .github/workflows/telemetry.yml — never edit those by hand;
+     change .github/scripts/gen-telemetry.mjs instead.
 ────────────────────────────────────────────────────────────── -->
 
 <picture>
@@ -16,7 +17,7 @@
 </picture>
 
 <p align="center">
-  <a href="https://www.linkedin.com/in/sakib-muhtasim-8b8b69293"><img src="https://img.shields.io/badge/LINKEDIN-C1121F?style=flat-square&logoColor=000000" alt="linkedin"></a>
+  <a href="https://www.linkedin.com/in/sakib-muhtasim-8b8b69293"><img src="https://img.shields.io/badge/LINKEDIN-C1121F?style=flat-square" alt="linkedin"></a>
   <a href="https://sakif16.github.io/"><img src="https://img.shields.io/badge/PORTFOLIO-C1121F?style=flat-square" alt="portfolio"></a>
   <a href="https://x.com/braculaaa"><img src="https://img.shields.io/badge/X-C1121F?style=flat-square" alt="x"></a>
   <a href="https://github.com/Sakif16"><img src="https://img.shields.io/badge/GITHUB-C1121F?style=flat-square" alt="github"></a>
@@ -41,7 +42,7 @@
 </picture>
 
 <!-- each card links to its repo · star counts are refreshed live by the telemetry workflow -->
-<!-- add one <a> block per project card; keep width="49%" for a 2-up row, or 32% for 3-up -->
+<!-- to add a card: add it to PROJECTS in gen-telemetry.mjs, then one <a> block here; width="49%" for 2-up, 32% for 3-up -->
 <p align="center">
   <a href="https://github.com/Sakif16/nobojatra"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/proj-nobojatra-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/proj-nobojatra-light.svg"><img src="assets/proj-nobojatra-dark.svg" width="49%" alt="nobojatra"></picture></a>
   <a href="https://github.com/Sakif16/traffic-punk"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/proj-traffic-punk-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/proj-traffic-punk-light.svg"><img src="assets/proj-traffic-punk-dark.svg" width="49%" alt="traffic punk"></picture></a>
@@ -56,7 +57,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/activity-light.svg">
-  <img src="assets/activity-dark.svg" width="100%" alt="contribution telemetry">
+  <img src="assets/activity-dark.svg" width="100%" alt="05 — contributions">
 </picture>
 
 <picture>
@@ -68,5 +69,5 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/footer-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/footer-light.svg">
-  <img src="assets/footer-dark.svg" width="100%" alt="status">
+  <img src="assets/footer-dark.svg" width="100%" alt="status · synced nightly">
 </picture>

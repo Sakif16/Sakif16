@@ -1,12 +1,20 @@
 name: telemetry
 
-# Regenerates the telemetry + projects SVGs from live GitHub data so the
-# numbers, activity line, language bars and star counts stay current with
-# zero manual edits. Commits only when something actually changed.
+# Regenerates the live panels (telemetry, contributions, project cards,
+# footer) from GitHub data every night at 00:01 BST, so the numbers, graphs,
+# star counts and "synced" date stay current with zero manual edits.
+# Commits only when something actually changed.
 
 on:
   schedule:
-    - cron: "17 6 * * *" # daily ~06:17 UTC
+    # GitHub cron is always UTC. BST (Bangladesh, UTC+6) 00:01 = 18:01 UTC.
+    - cron: "1 18 * * *"
+    # Backups. GitHub delays scheduled runs under load and sometimes drops
+    # them outright (this repo has seen 8–16h delays and skipped days), most
+    # often near the top of the hour. If the 18:01 run lands on time these
+    # find nothing new and commit nothing; if it was dropped, they cover it.
+    - cron: "37 18 * * *"
+    - cron: "13 20 * * *"
   workflow_dispatch: {} # manual "Run workflow" button
   push:
     branches: [main]
@@ -17,13 +25,15 @@ on:
 permissions:
   contents: write
 
+# Queue rather than cancel: a backup run must never kill one that's mid-push.
 concurrency:
   group: telemetry
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   regen:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -42,8 +52,15 @@ jobs:
           # silently skipped and never committed.
           if [ -z "$(git status --porcelain -- assets)" ]; then
             echo "no telemetry changes"
-          else
-            git add assets/telemetry-*.svg assets/activity-*.svg assets/projects-*.svg assets/proj-*.svg
-            git commit -m "chore: refresh telemetry [skip ci]"
-            git push
+            exit 0
           fi
+          git add assets/telemetry-*.svg assets/activity-*.svg assets/projects-*.svg assets/proj-*.svg assets/footer-*.svg
+          git commit -m "chore: refresh telemetry [skip ci]"
+          # If main moved while this ran (a push of your own), rebase onto it
+          # instead of failing the night's update.
+          for i in 1 2 3; do
+            git pull --rebase --quiet origin main && git push && exit 0
+            sleep $((i * 5))
+          done
+          echo "push failed after 3 attempts" >&2
+          exit 1

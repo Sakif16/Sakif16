@@ -16,7 +16,7 @@
 .webFill{animation:webFill 1.8s ease both .8s}
 @keyframes webFill{from{opacity:0}to{opacity:1}}
 </style>
-<text x="10" y="26" font-size="12" fill="#C1121F" font-weight="600" text-anchor="start" letter-spacing="3" class="fade">02 — system map</text><line x1="158" y1="21" x2="870" y2="21" stroke="#30363d" stroke-width="1"/>
+<text x="10" y="26" font-size="12" fill="#C1121F" font-weight="600" text-anchor="start" letter-spacing="3" class="fade">02 — system map</text><line x1="177.0" y1="21" x2="870" y2="21" stroke="#30363d" stroke-width="1"/>
 <line x1="440" y1="232" x2="440" y2="86" stroke="#30363d" stroke-width="1" stroke-dasharray="3 5"/>
 <line x1="478.1" y1="254" x2="604.5" y2="181" stroke="#30363d" stroke-width="1" stroke-dasharray="3 5"/>
 <line x1="478.1" y1="298" x2="604.5" y2="371" stroke="#30363d" stroke-width="1" stroke-dasharray="3 5"/>

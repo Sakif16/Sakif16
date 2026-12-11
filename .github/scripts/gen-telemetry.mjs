@@ -4,6 +4,7 @@
 //   assets/activity.svg           — daily contribution graph (last 26 weeks)
 //   assets/projects.svg           — "03 — projects" header strip
 //   assets/proj-<key>.svg         — one clickable card per project
+//   assets/footer.svg             — status line, year + last-sync date (BST)
 // Design is byte-identical to the hand-built originals — only data cells move.
 //
 // Requires env GITHUB_TOKEN (the workflow passes the built-in token). Zero deps.
@@ -48,24 +49,40 @@ if (!TOKEN) {
 
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
-const gh = async (path) => {
-  const r = await fetch(`https://api.github.com${path}`, {
-    headers: { Authorization: `Bearer ${TOKEN}`, Accept: "application/vnd.github+json", "User-Agent": USER },
-  });
-  if (!r.ok) throw new Error(`GET ${path} -> ${r.status} ${await r.text()}`);
-  return r.json();
+// The nightly run must not die on one flaky response: GitHub's API returns
+// the odd 502/503 (and the contribution calendar occasionally times out), so
+// every request gets a few retries with backoff before the run fails.
+const request = async (label, url, init) => {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      const r = await fetch(url, init);
+      if (r.ok) {
+        const j = await r.json();
+        if (j.errors) throw new Error(`graphql: ${JSON.stringify(j.errors)}`);
+        return j;
+      }
+      const err = new Error(`${label} -> ${r.status} ${await r.text()}`);
+      if (r.status < 500 && r.status !== 429) { err.fatal = true; throw err; }
+      throw err;
+    } catch (e) {
+      if (e.fatal || attempt >= 4) throw e;
+      console.warn(`${label} failed (attempt ${attempt}): ${e.message} — retrying`);
+      await new Promise((ok) => setTimeout(ok, 2000 * 2 ** attempt));
+    }
+  }
 };
 
-const gql = async (query, variables) => {
-  const r = await fetch("https://api.github.com/graphql", {
+const gh = (path) =>
+  request(`GET ${path}`, `https://api.github.com${path}`, {
+    headers: { Authorization: `Bearer ${TOKEN}`, Accept: "application/vnd.github+json", "User-Agent": USER },
+  });
+
+const gql = async (query, variables) =>
+  (await request("graphql", "https://api.github.com/graphql", {
     method: "POST",
     headers: { Authorization: `Bearer ${TOKEN}`, "Content-Type": "application/json", "User-Agent": USER },
     body: JSON.stringify({ query, variables }),
-  });
-  const j = await r.json();
-  if (j.errors) throw new Error(`graphql: ${JSON.stringify(j.errors)}`);
-  return j.data;
-};
+  })).data;
 
 const iso = (d) => d.toISOString();
 
@@ -141,7 +158,7 @@ const ACTIVITY_PULSE_POINTS =
   "540,98 586.7,98 600,150 706.7,150 720,129.2 733.3,129.2 746.7,118.8 " +
   "773.3,118.8 786.7,134.4 800,134.4 813.3,111 826.7,111 840,98 860,98";
 const ACTIVITY_PULSE_END = { x: 860, y: 98 };
-// x-axis tick labels, every 3 hours, small so 9 labels don't crowd the row.
+// x-axis tick labels, every 3 hours; 8px is the largest that keeps 9 labels apart.
 const ACTIVITY_PULSE_TICKS = [
   { x: 540, label: "00:01", anchor: "start" },
   { x: 580, label: "03:00", anchor: "middle" },
@@ -192,6 +209,17 @@ const STYLE = `<style>
 const THEME = {
   dark:  { fg: "#e6edf3", mut: "#8b949e", line: "#30363d", acc: "#C1121F", ember: "#FFA94D" },
   light: { fg: "#0d1117", mut: "#57606a", line: "#d0d7de", acc: "#C1121F", ember: "#F76707" },
+};
+
+// Section title + the rule that runs off it. The rule starts where the title
+// actually ends — 12px monospace advances 0.6em + 3px letter-spacing per glyph
+// — plus a clear gap, so it never runs into the last letter (the old
+// hand-tuned x1 values overlapped "system map", "telemetry" and friends).
+const SECTION_GAP = 14;
+const sectionHead = (title, c) => {
+  const end = 10 + [...title].length * (0.6 * 12 + 3) + SECTION_GAP;
+  return `<text x="10" y="26" font-size="12" fill="${c.acc}" font-weight="600" text-anchor="start" letter-spacing="3" class="fade">${title}</text>` +
+    `<line x1="${Math.round(end * 10) / 10}" y1="21" x2="870" y2="21" stroke="${c.line}" stroke-width="1"/>`;
 };
 
 const FONT = `font-family="ui-monospace,'SFMono-Regular','Cascadia Mono',Menlo,Consolas,'Liberation Mono',monospace"`;
@@ -263,19 +291,19 @@ const statBlock = (t) => {
 };
 
 const telemetrySVG = (t) => `${svgOpen(180, t)}
-<text x="10" y="26" font-size="12" fill="${t.acc}" font-weight="600" text-anchor="start" letter-spacing="3" class="fade">04 — telemetry</text><line x1="150.8" y1="21" x2="870" y2="21" stroke="${t.line}" stroke-width="1"/>
+${sectionHead("04 — telemetry", t)}
 ${statBlock(t)}
 <text x="540" y="92" font-size="11" fill="${t.mut}" font-weight="400" text-anchor="start" letter-spacing="2">activity pulse · bst</text>
 <polyline class="draw" pathLength="1" points="${ACTIVITY_PULSE_POINTS}" fill="none" stroke="${t.acc}" stroke-width="1.5"/>
 <circle class="ping" cx="${ACTIVITY_PULSE_END.x}" cy="${ACTIVITY_PULSE_END.y}" r="6" fill="none" stroke="${t.acc}" stroke-width="1"/>
 <circle cx="${ACTIVITY_PULSE_END.x}" cy="${ACTIVITY_PULSE_END.y}" r="2.5" fill="${t.acc}"/>
-${ACTIVITY_PULSE_TICKS.map((tk) => `<text x="${tk.x}" y="164" font-size="7" fill="${t.mut}" font-weight="400" text-anchor="${tk.anchor}">${tk.label}</text>`).join("\n")}
+${ACTIVITY_PULSE_TICKS.map((tk) => `<text x="${tk.x}" y="166" font-size="8" fill="${t.mut}" font-weight="400" text-anchor="${tk.anchor}">${tk.label}</text>`).join("\n")}
 </svg>
 `;
 
 // Daily contribution graph — replaces the dead third-party activity-graph widget.
 const activitySVG = (t) => `${svgOpen(210, t)}
-<text x="10" y="26" font-size="12" fill="${t.acc}" font-weight="600" text-anchor="start" letter-spacing="3" class="fade">contribution telemetry</text><line x1="208.4" y1="21" x2="870" y2="21" stroke="${t.line}" stroke-width="1"/>
+${sectionHead("05 — contributions", t)}
 ${t.gridlines}
 <path d="${t.area}" fill="url(#area)"/>
 <polyline class="draw" pathLength="1" points="${t.points}" fill="none" stroke="${t.acc}" stroke-width="1.5"/>
@@ -287,7 +315,7 @@ ${t.months}
 `;
 
 const projHeaderSVG = (c) => `${svgOpen(40, c)}
-<text x="10" y="26" font-size="12" fill="${c.acc}" font-weight="600" text-anchor="start" letter-spacing="3" class="fade">03 — projects</text><line x1="143.60000000000002" y1="21" x2="870" y2="21" stroke="${c.line}" stroke-width="1"/>
+${sectionHead("03 — projects", c)}
 </svg>
 `;
 
@@ -298,6 +326,22 @@ const cardSVG = (t) => `${svgOpen(96, t, 410)}
 <text x="392" y="32" font-size="11" fill="${t.acc}" font-weight="400" text-anchor="end">${esc(t.meta)}</text>
 <text x="18" y="58" font-size="12" fill="${t.mut}" font-weight="400" text-anchor="start">${esc(t.d1)}</text>
 <text x="18" y="78" font-size="12" fill="${t.mut}" font-weight="400" text-anchor="start">${esc(t.d2)}</text>
+</svg>
+`;
+
+// Footer: the status line is hand-written (edit STATUS), the year and the
+// "synced" stamp come from the run. The stamp is a date, not a time, so the
+// backup cron slots on the same night don't produce an extra commit. The
+// blinking cursor is placed from the status length (14px bold mono = 8.4px a
+// glyph) instead of a fixed x, so it always sits just after the text.
+const STATUS = "status: shipping nobojatra & traffic punk";
+const footerSVG = (c) => `${svgOpen(108, c)}
+<line x1="10" y1="12" x2="870" y2="12" stroke="${c.line}" stroke-width="1"/>
+<text x="30" y="56" font-size="14" fill="${c.fg}" font-weight="600" text-anchor="start">${esc(STATUS)}</text>
+<rect class="blink" x="${Math.round(30 + [...STATUS].length * 8.4 + 8)}" y="43" width="8" height="15" fill="${c.acc}"/>
+<text x="30" y="84" font-size="11" fill="${c.mut}" font-weight="400" text-anchor="start">open to interesting problems · sakif16.github.io</text>
+<text x="850" y="56" font-size="11" fill="${c.acc}" font-weight="400" text-anchor="end">sakif16 / ${c.year}</text>
+<text x="850" y="84" font-size="10" fill="${c.mut}" font-weight="400" text-anchor="end">synced ${c.synced} · bst</text>
 </svg>
 `;
 
@@ -332,6 +376,12 @@ const data = await collect();
 const contrib = `${data.contributions.toLocaleString("en-US")}+`;
 const since = `since ${MONTHS[data.since.getUTCMonth()]} ${data.since.getUTCFullYear()}`;
 
+// The author's day runs on BST (UTC+6), and that's the clock the nightly
+// 00:01 run is scheduled against, so the stamp and year use it too.
+const bst = new Date(Date.now() + 6 * 3600e3);
+const year = bst.getUTCFullYear();
+const synced = `${bst.getUTCDate()} ${MONTHS[bst.getUTCMonth()]} ${year}`;
+
 mkdirSync(ASSETS, { recursive: true });
 
 for (const theme of ["dark", "light"]) {
@@ -341,6 +391,7 @@ for (const theme of ["dark", "light"]) {
     telemetrySVG({ ...c, contrib, repos: data.repos, followers: data.followers, streak: data.streak, since }));
   writeFileSync(resolve(ASSETS, `activity-${theme}.svg`), activitySVG({ ...c, ...g }));
   writeFileSync(resolve(ASSETS, `projects-${theme}.svg`), projHeaderSVG(c));
+  writeFileSync(resolve(ASSETS, `footer-${theme}.svg`), footerSVG({ ...c, year, synced }));
   for (const p of PROJECTS) {
     const meta = p.star ? `${p.lang} · ★ ${data.stars[p.key]}` : p.meta;
     writeFileSync(resolve(ASSETS, `proj-${p.key}-${theme}.svg`), cardSVG({ ...c, title: p.title, meta, d1: p.d1, d2: p.d2 }));
@@ -349,5 +400,5 @@ for (const theme of ["dark", "light"]) {
 
 console.log(
   `updated: contributions=${contrib} repos=${data.repos} followers=${data.followers} ` +
-    `streak=${data.streak} stars=${JSON.stringify(data.stars)} cards=${PROJECTS.length} days=${data.days.length}`
+    `streak=${data.streak} synced=${synced} stars=${JSON.stringify(data.stars)} cards=${PROJECTS.length} days=${data.days.length}`
 );
