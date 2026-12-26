@@ -5,7 +5,7 @@ export const USER = "Sakif16";
 
 export const NAME = "Sakib Muhtasim";
 export const TAGLINE = "CSE student, BRAC University / Dhaka, Bangladesh";
-export const MOTTO = "The missile knows where it is, because it knows where it isn't.";
+export const MOTTO = "AI | Cyber Security | Computer Vision";
 
 // Keep lines under ~98 characters so they fit the panel.
 export const ABOUT = [
