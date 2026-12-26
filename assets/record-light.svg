@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 300" width="880" height="300" font-family="ui-monospace,SFMono-Regular,'Cascadia Mono',Menlo,Consolas,'Liberation Mono',monospace" role="img" aria-label="ongoing: Research: intersection control for autonomous vehicles: Traffic officer gesture recognition and priority rules. 2025: 1st Runner-up, National Esports SimRacing Championship: Automobile Association Bangladesh, a member of the FIA. 2023 - 2024: UI/UX Analyst, Mindbender's Hub: Full-time in Dhaka, Apr 2023 to Oct 2024. 2023: 1st Runner-up, Residential Semester Sports Events RS63: BRAC University Sports Committee, Savar Campus. 2023: 11th of 100 drivers, Go-Kart Challenge: Xtreme Racing">
+<style>
+.blink{animation:b 1.1s steps(2,start) infinite}@keyframes b{50%{opacity:0}}
+.grow{transform-box:fill-box;transform-origin:left;animation:g 1.2s ease both}@keyframes g{from{transform:scaleX(0)}}
+.sweep{animation:s 5s linear infinite}@keyframes s{to{transform:rotate(360deg)}}
+.blip{animation:p 5s linear infinite}@keyframes p{0%{opacity:1}70%,100%{opacity:.15}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect x=".5" y=".5" width="879" height="299" rx="8" fill="#fffbfb" stroke="#e5c8cb"/>
+<path d="M.5 36.5h879" stroke="#e5c8cb"/>
+<rect x="18" y="14" width="9" height="9" fill="#8b0000"/>
+<text x="38" y="23" font-size="12" fill="#7a565b">sakib@github:<tspan fill="#8b0000" font-weight="600">~/record</tspan></text>
+
+<path d="M150 62V254" stroke="#e5c8cb" stroke-width="2"/>
+<text x="28" y="66" font-size="12" fill="#8b0000" >ongoing</text>
+<circle cx="150" cy="62" r="4.5" fill="#8b0000" stroke="#8b0000" stroke-width="2"/>
+<text x="174" y="66" font-size="13" fill="#22090d" font-weight="600">Research: intersection control for autonomous vehicles</text>
+<text x="174" y="85" font-size="12" fill="#7a565b" >Traffic officer gesture recognition and priority rules</text>
+<text x="28" y="114" font-size="12" fill="#8b0000" >2025</text>
+<circle cx="150" cy="110" r="4.5" fill="#fffbfb" stroke="#8b0000" stroke-width="2"/>
+<text x="174" y="114" font-size="13" fill="#22090d" font-weight="600">1st Runner-up, National Esports SimRacing Championship</text>
+<text x="174" y="133" font-size="12" fill="#7a565b" >Automobile Association Bangladesh, a member of the FIA</text>
+<text x="28" y="162" font-size="12" fill="#8b0000" >2023 - 2024</text>
+<circle cx="150" cy="158" r="4.5" fill="#fffbfb" stroke="#8b0000" stroke-width="2"/>
+<text x="174" y="162" font-size="13" fill="#22090d" font-weight="600">UI/UX Analyst, Mindbender's Hub</text>
+<text x="174" y="181" font-size="12" fill="#7a565b" >Full-time in Dhaka, Apr 2023 to Oct 2024</text>
+<text x="28" y="210" font-size="12" fill="#8b0000" >2023</text>
+<circle cx="150" cy="206" r="4.5" fill="#fffbfb" stroke="#8b0000" stroke-width="2"/>
+<text x="174" y="210" font-size="13" fill="#22090d" font-weight="600">1st Runner-up, Residential Semester Sports Events RS63</text>
+<text x="174" y="229" font-size="12" fill="#7a565b" >BRAC University Sports Committee, Savar Campus</text>
+<text x="28" y="258" font-size="12" fill="#8b0000" >2023</text>
+<circle cx="150" cy="254" r="4.5" fill="#fffbfb" stroke="#8b0000" stroke-width="2"/>
+<text x="174" y="258" font-size="13" fill="#22090d" font-weight="600">11th of 100 drivers, Go-Kart Challenge</text>
+<text x="174" y="277" font-size="12" fill="#7a565b" >Xtreme Racing</text>
+</svg>

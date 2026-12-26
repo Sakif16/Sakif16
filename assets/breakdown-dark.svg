@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 268" width="880" height="268" font-family="ui-monospace,SFMono-Regular,'Cascadia Mono',Menlo,Consolas,'Liberation Mono',monospace" role="img" aria-label="Languages: TypeScript 54.6%, JavaScript 27.6%, QML 8.0%, CSS 2.2%, Python 2.2%, HTML 1.5%, Other 3.9%. Contributions per month: 2026-01 5, 2026-02 0, 2026-03 0, 2026-04 27, 2026-05 12, 2026-06 38, 2026-07 29, 2026-08 60, 2026-09 77, 2026-10 87, 2026-11 29, 2026-12 26">
+<style>
+.blink{animation:b 1.1s steps(2,start) infinite}@keyframes b{50%{opacity:0}}
+.grow{transform-box:fill-box;transform-origin:left;animation:g 1.2s ease both}@keyframes g{from{transform:scaleX(0)}}
+.sweep{animation:s 5s linear infinite}@keyframes s{to{transform:rotate(360deg)}}
+.blip{animation:p 5s linear infinite}@keyframes p{0%{opacity:1}70%,100%{opacity:.15}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect x=".5" y=".5" width="879" height="267" rx="8" fill="#0c0709" stroke="#3d161b"/>
+<path d="M.5 36.5h879" stroke="#3d161b"/>
+<rect x="18" y="14" width="9" height="9" fill="#9b111e"/>
+<text x="38" y="23" font-size="12" fill="#a58a8f">sakib@github:<tspan fill="#e0525c" font-weight="600">~/breakdown</tspan></text>
+
+<text x="28" y="66" font-size="12" fill="#e0525c" font-weight="600">languages, by bytes of code</text>
+<text x="28" y="100" font-size="12" fill="#f0d9dc" >TypeScript</text>
+<path d="M124 90h217q3 0 3 3v6q0 3 -3 3h-217z" fill="#9b111e"/>
+<text x="352" y="100" font-size="11" fill="#a58a8f" >54.6%</text>
+<text x="28" y="124" font-size="12" fill="#f0d9dc" >JavaScript</text>
+<path d="M124 114h108.02127931788218q3 0 3 3v6q0 3 -3 3h-108.02127931788218z" fill="#9b111e"/>
+<text x="243.02127931788218" y="124" font-size="11" fill="#a58a8f" >27.6%</text>
+<text x="28" y="148" font-size="12" fill="#f0d9dc" >QML</text>
+<path d="M124 138h29.20911976962043q3 0 3 3v6q0 3 -3 3h-29.20911976962043z" fill="#9b111e"/>
+<text x="164.20911976962043" y="148" font-size="11" fill="#a58a8f" >8.0%</text>
+<text x="28" y="172" font-size="12" fill="#f0d9dc" >CSS</text>
+<path d="M124 162h5.887861269169385q3 0 3 3v6q0 3 -3 3h-5.887861269169385z" fill="#9b111e"/>
+<text x="140.88786126916938" y="172" font-size="11" fill="#a58a8f" >2.2%</text>
+<text x="28" y="196" font-size="12" fill="#f0d9dc" >Python</text>
+<path d="M124 186h5.870090555825412q3 0 3 3v6q0 3 -3 3h-5.870090555825412z" fill="#9b111e"/>
+<text x="140.8700905558254" y="196" font-size="11" fill="#a58a8f" >2.2%</text>
+<text x="28" y="220" font-size="12" fill="#f0d9dc" >HTML</text>
+<path d="M124 210h3.222492800638401q3 0 3 3v6q0 3 -3 3h-3.222492800638401z" fill="#9b111e"/>
+<text x="138.2224928006384" y="220" font-size="11" fill="#a58a8f" >1.5%</text>
+<text x="28" y="244" font-size="12" fill="#f0d9dc" >Other</text>
+<path d="M124 234h12.591594528485185q3 0 3 3v6q0 3 -3 3h-12.591594528485185z" fill="#a58a8f"/>
+<text x="147.5915945284852" y="244" font-size="11" fill="#a58a8f" >3.9%</text>
+<path d="M438.5 54V250" stroke="#3d161b"/>
+<text x="470" y="66" font-size="12" fill="#e0525c" font-weight="600">contributions per month</text>
+<path d="M464 232.5H858" stroke="#3d161b"/>
+<path d="M470 232V227.98850574712642q0 -3 3 -3h16q3 0 3 3V232z" fill="#9b111e"/>
+
+<text x="481" y="249" font-size="11" fill="#a58a8f" text-anchor="middle">Jan</text>
+
+
+<text x="513" y="249" font-size="11" fill="#a58a8f" text-anchor="middle">Feb</text>
+
+
+<text x="545" y="249" font-size="11" fill="#a58a8f" text-anchor="middle">Mar</text>
+<path d="M566 232V197.13793103448276q0 -3 3 -3h16q3 0 3 3V232z" fill="#9b111e"/>
+
+<text x="577" y="249" font-size="11" fill="#a58a8f" text-anchor="middle">Apr</text>
+<path d="M598 232V218.17241379310346q0 -3 3 -3h16q3 0 3 3V232z" fill="#9b111e"/>
+
+<text x="609" y="249" font-size="11" fill="#a58a8f" text-anchor="middle">May</text>
+<path d="M630 232V181.71264367816093q0 -3 3 -3h16q3 0 3 3V232z" fill="#9b111e"/>
+
+<text x="641" y="249" font-size="11" fill="#a58a8f" text-anchor="middle">Jun</text>
+<path d="M662 232V194.33333333333334q0 -3 3 -3h16q3 0 3 3V232z" fill="#9b111e"/>
+
+<text x="673" y="249" font-size="11" fill="#a58a8f" text-anchor="middle">Jul</text>
+<path d="M694 232V150.86206896551724q0 -3 3 -3h16q3 0 3 3V232z" fill="#9b111e"/>
+
+<text x="705" y="249" font-size="11" fill="#a58a8f" text-anchor="middle">Aug</text>
+<path d="M726 232V127.02298850574712q0 -3 3 -3h16q3 0 3 3V232z" fill="#9b111e"/>
+
+<text x="737" y="249" font-size="11" fill="#a58a8f" text-anchor="middle">Sep</text>
+<path d="M758 232V113q0 -3 3 -3h16q3 0 3 3V232z" fill="#9b111e"/>
+<text x="769" y="103" font-size="11" fill="#f0d9dc" text-anchor="middle">87</text>
+<text x="769" y="249" font-size="11" fill="#a58a8f" text-anchor="middle">Oct</text>
+<path d="M790 232V194.33333333333334q0 -3 3 -3h16q3 0 3 3V232z" fill="#9b111e"/>
+
+<text x="801" y="249" font-size="11" fill="#a58a8f" text-anchor="middle">Nov</text>
+<path d="M822 232V198.54022988505747q0 -3 3 -3h16q3 0 3 3V232z" fill="#9b111e"/>
+<text x="833" y="188.54022988505747" font-size="11" fill="#f0d9dc" text-anchor="middle">26</text>
+<text x="833" y="249" font-size="11" fill="#a58a8f" text-anchor="middle">Dec</text>
+</svg>
