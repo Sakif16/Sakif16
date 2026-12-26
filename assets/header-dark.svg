@@ -16,7 +16,7 @@
 <text class="d" x="38" y="116" font-size="50" fill="#f0d9dc">Sakib Muhtasim</text>
 <rect class="grow" x="40" y="132" width="120" height="4" fill="#9b111e"/>
 <text x="40" y="163" font-size="14" fill="#f0d9dc" >CSE student, BRAC University / Dhaka, Bangladesh</text>
-<text x="40" y="187" font-size="12" fill="#a58a8f" >The missile knows where it is, because it knows where it isn't.</text>
+<text x="40" y="187" font-size="12" fill="#a58a8f" >AI | Cyber Security | Computer Vision</text>
 <g fill="none" stroke="#9b111e">
 <circle cx="752" cy="110" r="78" stroke-width="1.5"/><circle cx="752" cy="110" r="52" opacity=".6"/><circle cx="752" cy="110" r="26" opacity=".6"/>
 <path d="M664 110h176M752 22v176" opacity=".6"/></g>
